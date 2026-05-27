@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>JACINTA Cocina Casual · Tehuacán</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#e8e9e2", "primary": "#6d5e00", "inverse-primary": "#e3c600",
+                        "on-surface-variant": "#4c4732", "background": "#f9faf3", "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff", "secondary-container": "#deddd8", "on-primary-container": "#706100",
+                        "surface-bright": "#f9faf3", "outline-variant": "#cec6ab", "tertiary-container": "#f8d9ab",
+                        "surface-tint": "#6d5e00", "surface-container": "#edeee8", "tertiary-fixed-dim": "#e0c296",
+                        "on-error": "#ffffff", "secondary-fixed": "#e4e2dd", "surface-container-low": "#f3f4ed",
+                        "on-secondary-container": "#61615d", "secondary": "#5e5f5b", "tertiary": "#725b36",
+                        "on-background": "#1a1c18", "on-tertiary": "#ffffff", "on-surface": "#1a1c18",
+                        "primary-fixed-dim": "#e3c600", "surface": "#f9faf3", "inverse-surface": "#2f312d",
+                        "tertiary-fixed": "#fedeb0", "primary-fixed": "#ffe244", "on-tertiary-container": "#755e39",
+                        "surface-dim": "#d9dbd4", "inverse-on-surface": "#f0f1ea", "on-primary-fixed": "#211b00",
+                        "outline": "#7d775f", "error": "#ba1a1a", "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e2e3dc", "primary-container": "#fcdd1a",
+                        "surface-variant": "#e2e3dc"
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                    spacing: {
+                        "gutter": "24px", "unit": "4px", "md": "16px", "margin-mobile": "16px",
+                        "xs": "4px", "xl": "48px", "container-max": "1200px", "sm": "8px", "lg": "24px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Libre Caslon Text"], "label-sm": ["Work Sans"],
+                        "body-md": ["Work Sans"], "body-lg": ["Work Sans"],
+                        "headline-md": ["Libre Caslon Text"], "headline-lg-mobile": ["Libre Caslon Text"],
+                        "display-xl": ["Libre Caslon Text"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "34px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "600" }],
+                        "display-xl": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ── Base ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .text-shadow-sm {
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* ══════════════════════════════════════
+   SCROLL REVEAL — fade+slide up
+══════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.65s cubic-bezier(.4, 0, .2, 1), transform 0.65s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* stagger children */
+        .stagger>* {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.5s cubic-bezier(.4, 0, .2, 1), transform 0.5s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .stagger.visible>*:nth-child(1) {
+            transition-delay: .05s;
+        }
+
+        .stagger.visible>*:nth-child(2) {
+            transition-delay: .15s;
+        }
+
+        .stagger.visible>*:nth-child(3) {
+            transition-delay: .25s;
+        }
+
+        .stagger.visible>*:nth-child(4) {
+            transition-delay: .35s;
+        }
+
+        .stagger.visible>*:nth-child(5) {
+            transition-delay: .45s;
+        }
+
+        .stagger.visible>*:nth-child(6) {
+            transition-delay: .55s;
+        }
+
+        .stagger.visible>*:nth-child(7) {
+            transition-delay: .65s;
+        }
+
+        .stagger.visible>*:nth-child(8) {
+            transition-delay: .75s;
+        }
+
+        .stagger.visible>*:nth-child(9) {
+            transition-delay: .85s;
+        }
+
+        .stagger.visible>* {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ══════════════════════════════════════
+   HERO — keyword animación de entrada
+══════════════════════════════════════ */
+        @keyframes heroFade {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes heroBg {
+            from {
+                transform: scale(1.08);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .hero-img {
+            animation: heroBg 8s ease-out forwards;
+        }
+
+        .hero-badge-in {
+            opacity: 0;
+            animation: heroFade .7s .25s ease-out forwards;
+        }
+
+        .hero-h1-in {
+            opacity: 0;
+            animation: heroFade .75s .4s ease-out forwards;
+        }
+
+        .hero-desc-in {
+            opacity: 0;
+            animation: heroFade .7s .6s ease-out forwards;
+        }
+
+        .hero-cta-in {
+            opacity: 0;
+            animation: heroFade .7s .78s ease-out forwards;
+        }
+
+        /* Línea decorativa que crece */
+        @keyframes lineGrow {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 3rem
+            }
+        }
+
+        .hero-line {
+            animation: lineGrow .8s .3s ease-out forwards;
+            width: 0;
+        }
+
+        /* ══════════════════════════════════════
+   NAV — link activo + underline hover
+══════════════════════════════════════ */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #6d5e00;
+            transform: translateX(-50%);
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            width: 100%;
+        }
+
+        .nav-link.is-active {
+            color: #6d5e00 !important;
+            font-weight: 700;
+        }
+
+        /* ══════════════════════════════════════
+   HAMBURGER
+══════════════════════════════════════ */
+        .ham-line {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #1a1c18;
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease, width .3s ease;
+            transform-origin: center;
+        }
+
+        #hamburger.is-open .ham-line:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        #hamburger.is-open .ham-line:nth-child(2) {
+            opacity: 0;
+            width: 0;
+        }
+
+        #hamburger.is-open .ham-line:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ══════════════════════════════════════
+   MOBILE DRAWER
+══════════════════════════════════════ */
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 28, 24, .45);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .menu-overlay.is-open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: min(340px, 85vw);
+            background: #f9faf3;
+            z-index: 100;
+            transform: translateX(100%);
+            transition: transform .38s cubic-bezier(.4, 0, .2, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 40px rgba(26, 28, 24, .12);
+        }
+
+        .mobile-drawer.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-links a {
+            font-family: 'Libre Caslon Text', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1c18;
+            text-decoration: none;
+            padding: .85rem 0;
+            border-bottom: 1px solid rgba(26, 28, 24, .07);
+            transition: color .2s, padding-left .2s;
+            display: block;
+        }
+
+        .drawer-links a:last-child {
+            border-bottom: none;
+        }
+
+        .drawer-links a:hover {
+            color: #6d5e00;
+            padding-left: .5rem;
+        }
+
+        /* ══════════════════════════════════════
+   MENU CARDS — hover lift
+══════════════════════════════════════ */
+        .menu-card {
+            transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(109, 94, 0, .10);
+        }
+
+        /* ══════════════════════════════════════
+   REVIEW CARDS — hover lift
+══════════════════════════════════════ */
+        .review-card {
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1), box-shadow .3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(109, 94, 0, .12);
+        }
+
+        /* ══════════════════════════════════════
+   GALLERY images — zoom on hover
+   (ya tenían group-hover:scale-105, refuerzo)
+══════════════════════════════════════ */
+        .gallery-img {
+            transition: transform 1s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .gallery-wrap:hover .gallery-img {
+            transform: scale(1.06);
+        }
+
+        /* ══════════════════════════════════════
+   LOCATION icon circles
+══════════════════════════════════════ */
+        .loc-icon {
+            transition: background .25s, color .25s;
+        }
+
+        .loc-row:hover .loc-icon {
+            background: #6d5e00;
+            color: #fff;
+        }
+
+        /* ══════════════════════════════════════
+   CTA BUTTONS — scale press
+══════════════════════════════════════ */
+        .btn-press {
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .btn-press:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-press:active {
+            transform: scale(.97);
+        }
+
+        /* ══════════════════════════════════════
+   COUNTER — number count-up indicator
+   (purely CSS pulse when visible)
+══════════════════════════════════════ */
+        @keyframes ratingPop {
+            0% {
+                transform: scale(.7);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .rating-pop {
+            opacity: 0;
+        }
+
+        .rating-pop.visible {
+            animation: ratingPop .6s .1s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        /* ══════════════════════════════════════
+   SECTION LABEL lines
+══════════════════════════════════════ */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            height: 1px;
+            width: 2rem;
+            background: #6d5e00;
+            flex-shrink: 0;
+            opacity: .5;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+
+    <!-- ════════════════ NAVBAR ════════════════ -->
+    <header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30">
+        <nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-lg h-20">
+            <a href="#inicio" class="font-headline-md text-headline-md tracking-widest text-on-background"
+                style="text-decoration:none;">JACINTA</a>
+
+            <!-- Desktop links -->
+            <div class="hidden md:flex space-x-lg items-center">
+                <a class="nav-link font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    data-section="inicio" href="#inicio">Inicio</a>
+                <a class="nav-link font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    data-section="menu" href="#menu">Menú</a>
+                <a class="nav-link font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    data-section="galeria" href="#galeria">Galería</a>
+                <a class="nav-link font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    data-section="opiniones" href="#opiniones">Opiniones</a>
+                <a class="nav-link font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    data-section="ubicacion" href="#ubicacion">Ubicación</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="hidden md:flex items-center space-x-md">
+                <a class="btn-press px-md py-sm rounded-full border border-tertiary text-tertiary font-label-sm hover:bg-surface-container-low transition-colors"
+                    href="https://wa.me/522381280921" target="_blank">Reservar</a>
+                <a class="btn-press px-md py-sm rounded-full bg-primary-container text-on-primary-container font-label-sm hover:bg-inverse-primary transition-colors flex items-center gap-xs"
+                    href="https://wa.me/522381280921" target="_blank">
+                    <span class="material-symbols-outlined text-[16px]">chat</span>WhatsApp
+                </a>
+            </div>
+
+            <!-- Hamburger -->
+            <button id="hamburger"
+                class="md:hidden flex flex-col justify-center gap-[5px] w-10 h-10 bg-transparent border-none cursor-pointer p-1 z-[110]"
+                aria-label="Abrir menú" aria-expanded="false">
+                <span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile drawer -->
+    <div id="mobileMenu" class="mobile-drawer" aria-hidden="true">
+        <div style="display:flex;flex-direction:column;height:100%;">
+            <div
+                style="display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.5rem;border-bottom:1px solid rgba(26,28,24,.1);">
+                <span
+                    style="font-family:'Libre Caslon Text',serif;font-size:1.3rem;font-weight:700;color:#1a1c18;">JACINTA</span>
+                <button id="closeMenuBtn" aria-label="Cerrar"
+                    style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;">
+                    <span class="material-symbols-outlined" style="font-size:26px;color:#1a1c18;">close</span>
+                </button>
+            </div>
+            <nav class="drawer-links" style="display:flex;flex-direction:column;padding:2rem 1.5rem;flex:1;">
+                <a href="#inicio" onclick="closeMobileMenu()">Inicio</a>
+                <a href="#menu" onclick="closeMobileMenu()">Menú</a>
+                <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
+                <a href="#opiniones" onclick="closeMobileMenu()">Opiniones</a>
+                <a href="#ubicacion" onclick="closeMobileMenu()">Ubicación</a>
+            </nav>
+            <a href="https://wa.me/522381280921" target="_blank" onclick="closeMobileMenu()"
+                style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1.5rem;padding:1rem;background:#6d5e00;color:#fff;font-family:'Work Sans',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s;">
+                <span class="material-symbols-outlined" style="font-size:18px;">chat</span>WhatsApp
+            </a>
+        </div>
+    </div>
+    <div id="menuOverlay" class="menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <main class="pt-20">
+
+        <!-- ════════════════ HERO ════════════════ -->
+        <section class="relative w-full min-h-screen flex items-center justify-center overflow-hidden" id="inicio">
+            <!-- Background image with zoom-in animation -->
+            <img class="hero-img absolute inset-0 w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzL6LDDyNjOyTUcJC6QVTtAnakPQeublSLJPKgN4IFFC_AEIzD0JZZ1shGM282J22ZY55zob5yFa02jkDpKQ4HRIQug8raNC-y5pW3JFi0_pXNKXNU4g2Xzn_P0wSneTDbs2TNFIbyTZhv2qLXFYDZ71IXu_185y8CjlaTlblg_eFevk4ONUaXMVo00AWAmnf_8oMLEt_DxQi9v0RV7sHJlimf_1k_5O74leWbiqpvSl-I1FFE0fEJPWvrGw38KNAnyvOtaTHz8_c"
+                alt="Interior JACINTA">
+            <div class="absolute inset-0 bg-on-background/45"></div>
+
+            <div class="relative z-10 text-center max-w-3xl px-gutter flex flex-col items-center">
+
+                <!-- Tag line -->
+                <div class="hero-badge-in flex items-center gap-md mb-md">
+                    <div class="hero-line h-px bg-on-primary/60"></div>
+                    <span class="font-label-sm text-label-sm text-on-primary/80 tracking-[.35em] uppercase">Tehuacán,
+                        Pue. · Pet Friendly</span>
+                    <div class="hero-line h-px bg-on-primary/60"></div>
+                </div>
+
+                <h1 class="hero-h1-in font-display-xl text-display-xl text-on-primary text-shadow-sm mb-lg">
+                    Sabores <span class="italic font-normal">tradicionales</span><br>con un toque gourmet
+                </h1>
+
+                <!-- Rating badge -->
+                <div
+                    class="hero-desc-in flex items-center gap-sm bg-surface-bright/15 backdrop-blur-sm border border-on-primary/20 rounded-full px-md py-xs mb-md">
+                    <span style="color:#fcd34d;font-size:1rem;line-height:1;">★★★★★</span>
+                    <span class="font-label-sm text-label-sm text-on-primary">4.5 · 346 opiniones · $100–200 p/p</span>
+                </div>
+
+                <p class="hero-desc-in font-body-lg text-body-lg text-on-primary/90 mb-xl max-w-2xl text-shadow-sm"
+                    style="animation-delay:.72s;">
+                    Comida casual original para disfrutar en el lugar o llevar.<br>
+                    <span class="font-label-sm text-label-sm opacity-75">Consumo en el lugar · Para llevar ·
+                        Domicilio</span>
+                </p>
+
+                <div class="hero-cta-in flex flex-col sm:flex-row gap-md">
+                    <a class="btn-press px-xl py-md rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm hover:bg-inverse-primary transition-colors flex items-center gap-sm"
+                        href="#menu">
+                        Ver Menú <span class="material-symbols-outlined text-[18px]" style="transition:transform .2s;"
+                            onmouseover="this.style.transform='translateX(4px)'"
+                            onmouseout="this.style.transform='none'">arrow_forward</span>
+                    </a>
+                    <a class="btn-press px-xl py-md rounded-full bg-surface-bright/15 border border-on-primary/30 text-on-primary font-label-sm text-label-sm hover:bg-surface-bright/25 transition-colors"
+                        href="https://wa.me/522381280921" target="_blank">
+                        Reservar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ QUICK INFO BAR ════════════════ -->
+        <section class="bg-primary text-on-primary py-4">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+                <div class="grid grid-cols-2 md:flex md:flex-wrap md:justify-between items-center gap-4">
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[18px] opacity-70">location_on</span>
+                        <span class="font-label-sm text-[11px] opacity-85">Av. Reforma Sur 911, Tehuacán</span>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[18px] opacity-70">schedule</span>
+                        <span class="font-label-sm text-[11px] opacity-85">Desayunos: 8 AM – 1 PM</span>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[18px] opacity-70">call</span>
+                        <a href="tel:2381280921"
+                            class="font-label-sm text-[11px] opacity-90 underline underline-offset-2">238 128 0921</a>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-[18px] opacity-70">restaurant</span>
+                        <span class="material-symbols-outlined text-[18px] opacity-70">takeout_dining</span>
+                        <span class="material-symbols-outlined text-[18px] opacity-70">delivery_dining</span>
+                        <span class="material-symbols-outlined text-[18px] opacity-70">pets</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ ABOUT ════════════════ -->
+        <section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-lg text-center">
+            <div class="max-w-3xl mx-auto flex flex-col items-center gap-md reveal">
+                <span class="material-symbols-outlined text-primary text-[48px]"
+                    style="font-variation-settings:'wght' 200;">restaurant</span>
+                <div class="section-label justify-center">
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Cocina
+                        Casual</h2>
+                </div>
+                <p class="font-body-lg text-body-lg text-on-surface-variant italic">
+                    "Un bocado rápido o una cena formal, aprovechando los productos de nuestra región. Lo cotidiano, con
+                    un toque original."
+                </p>
+                <!-- Service chips -->
+                <div class="stagger flex flex-wrap justify-center gap-sm mt-md">
+                    <span
+                        class="flex items-center gap-xs bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-primary text-[16px]">restaurant</span>Consumo en el
+                        lugar
+                    </span>
+                    <span
+                        class="flex items-center gap-xs bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-primary text-[16px]">takeout_dining</span>Retiro en
+                        puerta
+                    </span>
+                    <span
+                        class="flex items-center gap-xs bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-primary text-[16px]">delivery_dining</span>Entrega a
+                        domicilio
+                    </span>
+                    <span
+                        class="flex items-center gap-xs bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-primary text-[16px]">pets</span>Pet Friendly
+                    </span>
+                </div>
+                <div class="w-16 h-px bg-outline-variant mt-md"></div>
+            </div>
+        </section>
+
+        <!-- ════════════════ MENU ════════════════ -->
+        <section class="py-xl bg-surface-container-low" id="menu">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+
+                <div class="reveal text-center mb-xl">
+                    <span
+                        class="section-label justify-center font-label-sm text-label-sm text-primary/60 mb-sm tracking-[.3em] uppercase">Gastronomía</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-sm">Menú
+                        Popular</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-sm">Desayunos se sirven de 8:00 AM a
+                        1:00 PM</p>
+                </div>
+
+                <div class="stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Chilaquiles Jacinta</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full whitespace-nowrap">$100–$120</span>
+                        </div>
+                        <span
+                            class="inline-flex items-center gap-xs font-label-sm text-label-sm bg-primary/10 text-primary px-sm py-xs rounded w-fit">⭐
+                            Más pedido</span>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Salsa de pimiento, plátano macho y
+                            camarón / Veggie con vegetales a la parrilla. También en salsa habanero con queso Oaxaca,
+                            chorizo y chapulines.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Huevos Jacinta</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">$80</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">A la mexicana, chorizo, jamón,
+                            tocino, estrellados con nopal.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Tacos Gobernador</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">$100</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Camarón, cebolla, chile serrano y
+                            queso Oaxaca.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Tacos de Camarón</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">$100</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Camarón fresco con ingredientes de
+                            la región, en tortilla artesanal.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Enchiladas de Mole</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">$80</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Con huevo estrellado. Mole
+                            tradicional de la región.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Molletes Especiales</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">$75</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">A elegir: Tocino, Jamón o Chorizo.
+                        </p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Hamburguesas</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">Consultar</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Preparadas al momento con
+                            ingredientes frescos.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Café Con Pan</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">Desayuno</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Café de la región acompañado de pan
+                            artesanal.</p>
+                    </div>
+
+                    <div
+                        class="menu-card bg-surface-bright rounded-xl p-lg border border-outline-variant/30 flex flex-col gap-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Postres</h3>
+                            <span
+                                class="font-label-sm text-label-sm text-primary bg-primary-container/20 px-sm py-xs rounded-full">Especiales</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Brownies de Chocolate con Nuez ·
+                            Peras al Vino.</p>
+                    </div>
+
+                </div>
+
+                <div class="reveal text-center mt-xl">
+                    <a class="btn-press inline-flex items-center gap-sm px-xl py-md rounded-full border border-tertiary text-tertiary font-label-sm hover:bg-surface-container transition-colors"
+                        href="https://wa.me/522381280921" target="_blank">
+                        Consultar Menú Completo <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ REVIEWS ════════════════ -->
+        <section class="py-xl max-w-container-max mx-auto px-margin-mobile md:px-lg" id="opiniones">
+
+            <!-- Rating summary -->
+            <div class="reveal mb-xl flex flex-col md:flex-row items-start md:items-end justify-between gap-lg">
+                <div>
+                    <span
+                        class="section-label font-label-sm text-label-sm text-primary/60 mb-sm tracking-[.3em] uppercase">Google
+                        Reviews</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-sm">Lo
+                        que dicen nuestros clientes</h2>
+                </div>
+                <div
+                    class="rating-pop flex items-center gap-md bg-surface-bright border border-outline-variant/30 px-lg py-md rounded-xl shadow-sm">
+                    <div>
+                        <div class="font-headline-lg text-[52px] leading-none text-primary font-bold">4.5</div>
+                        <div style="color:#f59e0b;font-size:1.1rem;line-height:1;margin-top:.25rem;">★★★★★</div>
+                    </div>
+                    <div class="border-l border-outline-variant pl-md">
+                        <div class="font-body-md text-on-surface-variant">346 reseñas</div>
+                        <div class="font-label-sm text-label-sm text-on-surface-variant mt-xs">en Google Maps</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stagger grid grid-cols-1 md:grid-cols-3 gap-lg">
+
+                <!-- Review 1 -->
+                <div
+                    class="review-card bg-tertiary-container/20 rounded-2xl p-lg flex flex-col gap-sm border border-outline-variant/30">
+                    <div class="flex items-center gap-sm">
+                        <div
+                            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold font-headline-md shrink-0">
+                            R</div>
+                        <div>
+                            <p class="font-body-md text-on-surface font-semibold">Rafael González</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Local Guide · hace 5 meses
+                            </p>
+                        </div>
+                    </div>
+                    <div style="color:#f59e0b;font-size:.9rem;">★★★★★</div>
+                    <p class="font-body-lg text-body-lg text-on-surface italic">"Vinimos buscando cobre y hallamos oro.
+                        Los desayunos son riquísimos, ofrecen una variedad de platillos combinando lo local y rescatando
+                        ingredientes y recetas de otro nivel."</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div
+                    class="review-card bg-tertiary-container/20 rounded-2xl p-lg flex flex-col gap-sm border border-outline-variant/30">
+                    <div class="flex items-center gap-sm">
+                        <div
+                            class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary font-bold font-headline-md shrink-0">
+                            R</div>
+                        <div>
+                            <p class="font-body-md text-on-surface font-semibold">Ricardo Altamirano</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Local Guide · hace 5 meses
+                            </p>
+                        </div>
+                    </div>
+                    <div style="color:#f59e0b;font-size:.9rem;">★★★★★</div>
+                    <p class="font-body-lg text-body-lg text-on-surface italic">"Desayunos súper ricos! Nunca fallan con
+                        el sabor. La salsa de habanero es muy buena. Los chilaquiles con frijol, queso Oaxaca, chorizo y
+                        chapulines son increíbles."</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div
+                    class="review-card bg-tertiary-container/20 rounded-2xl p-lg flex flex-col gap-sm border border-outline-variant/30">
+                    <div class="flex items-center gap-sm">
+                        <div
+                            class="w-10 h-10 rounded-full bg-outline flex items-center justify-center text-surface font-bold font-headline-md shrink-0">
+                            E</div>
+                        <div>
+                            <p class="font-body-md text-on-surface font-semibold">Opinión destacada</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Google Maps</p>
+                        </div>
+                    </div>
+                    <div style="color:#f59e0b;font-size:.9rem;">★★★★★</div>
+                    <p class="font-body-lg text-body-lg text-on-surface italic">"Excelente lugar, excelente servicio y
+                        platillos exquisitos!!"</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ════════════════ GALLERY ════════════════ -->
+        <section class="py-xl bg-surface" id="galeria">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+                <div class="reveal text-center mb-xl">
+                    <span
+                        class="section-label justify-center font-label-sm text-label-sm text-primary/60 mb-sm tracking-[.3em] uppercase">El
+                        Espacio</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-sm">
+                        Nuestra Galería</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-sm">Un vistazo a nuestra cocina
+                        casual y platillos</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md auto-rows-[250px]">
+                    <div
+                        class="gallery-wrap rounded-2xl overflow-hidden md:col-span-2 md:row-span-2 shadow-sm border border-outline-variant/30 reveal">
+                        <img alt="Platillo Jacinta" class="gallery-img w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTCaedz7WYEfAa_hxCV0Xa5noR7jv4B1icHdLklkFMZB0ZmdbtYMgxPmGkwv2EQYQAgNawovrufSZ55uaTj1wLvt7Y886dEJ6uPQDSUBeplmX64YF3uIHc6DGAzDGTOJrLnsdSGNTIDVeXuAVu3vTiyOOHG-uqM_KmM_l2gnpkzgXzHG809AHaDeRCal5mn-lS_06_wLgAQzxkXg0R_ypjRmSJgqIbmdFnGivaMmk_TBpB4LIdeRMCZV506CQvdRY5z-vRJQMiIU4">
+                    </div>
+                    <div class="gallery-wrap rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30 reveal"
+                        style="transition-delay:.15s">
+                        <img alt="Menú Desayunos" class="gallery-img w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqIuqSnE8ZUBnWT8_1QVU6mVL1w6hu-RhJ5kSh3NbuYC9XkbsYMQgB3Pb975xacGEDNdRMTRf48xtO3vizz72BaVokaP-F1-M7f_G-sHBB4qw0rHafEr04oNWzi5CnuLxy-8hoFYlon7GWhuo3bAM7l6jTsUt6mTMtgrGF0wYTfwVAYyUcOwaO0Jmfi51wP4nH9m3MEHtPNvdiV74DcbTiwu7k664O2xzf5keL5bvJ41yZr4HYRBP9gDT80aibKj2GSdXngPIrhD0">
+                    </div>
+                    <div class="gallery-wrap rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30 reveal"
+                        style="transition-delay:.3s">
+                        <img alt="Detalles del Menú" class="gallery-img w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl8b4NA8vsvHy-axVuV5vQTnKlE9Vg0V02axst8T0JNYVR3IYaKUKrbfbDcNoSU6S6xhXRo-JX1W2zSFO1f_t8XLROZ_bzWvGIFytaxs58rGnJuuIfi-X6aMt2Io2K49xBVF_zuTrx1QthO84DorFd_XKoTR8E2KW0nUQAJSRt0Y9pDjASeM_P0pDMOlTLjLOoLK19LfrmMzUCb1D2zl52SfZJVWLOzC4TCD5JtBE-qYqmtgHeV9siqPTH2dtM94SyU58dtqAb32I">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ SOCIAL ════════════════ -->
+        <section class="bg-surface-container-low border-t border-outline-variant/30 py-lg">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+                <div class="reveal flex flex-col md:flex-row items-center justify-between gap-lg text-left">
+                    <div class="max-w-xl">
+                        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">
+                            Síguenos</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Platillos del día y eventos
+                            especiales en nuestra comunidad.</p>
+                    </div>
+                    <div class="flex gap-md">
+                        <a href="https://www.instagram.com/jacintacocinacasual/" target="_blank"
+                            class="btn-press flex items-center gap-sm p-md rounded-xl bg-surface-bright border border-outline-variant/50 hover:border-primary hover:shadow-sm transition-all duration-300 group">
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">camera_alt</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-sm text-label-sm font-bold">Instagram</span>
+                                <span
+                                    class="text-[10px] text-on-surface-variant uppercase tracking-tighter">@jacinta_cocina</span>
+                            </div>
+                        </a>
+                        <a href="https://www.facebook.com/jacintacocinacasual" target="_blank"
+                            class="btn-press flex items-center gap-sm p-md rounded-xl bg-surface-bright border border-outline-variant/50 hover:border-primary hover:shadow-sm transition-all duration-300 group">
+                            <span
+                                class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">facebook</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-sm text-label-sm font-bold">Facebook</span>
+                                <span class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Jacinta
+                                    Tehuacán</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ LOCATION ════════════════ -->
+        <section class="py-xl bg-surface-container" id="ubicacion">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+
+                <div class="reveal flex flex-col gap-md justify-center">
+                    <span
+                        class="section-label font-label-sm text-label-sm text-primary/60 tracking-[.3em] uppercase">Ubicación
+                        y Contacto</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Visítanos
+                    </h2>
+
+                    <div class="loc-row flex items-start gap-md mt-sm">
+                        <div
+                            class="loc-icon w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <div>
+                            <p class="font-body-lg text-on-surface font-semibold">Dirección</p>
+                            <p class="font-body-md text-on-surface-variant">Av. Reforma Sur 911, Guadalupe
+                                Hidalgo,<br>75790 Tehuacán, Pue.</p>
+                        </div>
+                    </div>
+
+                    <div class="loc-row flex items-start gap-md">
+                        <div
+                            class="loc-icon w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">call</span>
+                        </div>
+                        <div>
+                            <p class="font-body-lg text-on-surface font-semibold">Teléfono</p>
+                            <a href="tel:2381280921"
+                                class="font-body-md text-on-surface-variant hover:text-primary transition-colors">238
+                                128 0921</a>
+                        </div>
+                    </div>
+
+                    <div class="loc-row flex items-start gap-md">
+                        <div
+                            class="loc-icon w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">schedule</span>
+                        </div>
+                        <div>
+                            <p class="font-body-lg text-on-surface font-semibold">Horario</p>
+                            <p class="font-body-md text-on-surface-variant">Desayunos: 8:00 AM – 1:00 PM</p>
+                            <p class="font-body-md text-on-surface-variant text-sm mt-xs">Mayor concurrencia: 9 AM – 12
+                                PM</p>
+                            <span
+                                class="inline-block mt-xs font-label-sm text-label-sm text-secondary bg-secondary-container px-sm py-xs rounded-md">Confirmado
+                                por el negocio</span>
+                        </div>
+                    </div>
+
+                    <div class="loc-row flex items-start gap-md">
+                        <div
+                            class="loc-icon w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">monetization_on</span>
+                        </div>
+                        <div>
+                            <p class="font-body-lg text-on-surface font-semibold">Precio promedio</p>
+                            <p class="font-body-md text-on-surface-variant">$100–$200 por persona · Informado por 140
+                                personas</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-sm mt-md">
+                        <a href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.6322180901852!2d-97.3968428242041!3d18.455000571172718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c5bdf3796ff811%3A0xddb20630481d42e5!2sJACINTA%20Cocina%20Casual!5e0!3m2!1ses-419!2smx!4v1779845984789!5m2!1ses-419!2smx" target="_blank"
+                            class="btn-press flex items-center gap-xs px-md py-sm rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm hover:bg-inverse-primary transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">directions</span>Cómo llegar
+                        </a>
+                        <a href="https://wa.me/522381280921" target="_blank"
+                            class="btn-press flex items-center gap-xs px-md py-sm rounded-full border border-tertiary text-tertiary font-label-sm text-label-sm hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">chat</span>Escribir por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="reveal bg-surface-bright rounded-xl border border-outline-variant overflow-hidden h-64 md:h-auto min-h-[340px]"
+                    style="transition-delay:.2s">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.6322180901852!2d-97.3968428242041!3d18.455000571172718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c5bdf3796ff811%3A0xddb20630481d42e5!2sJACINTA%20Cocina%20Casual!5e0!3m2!1ses-419!2smx!4v1779845984789!5m2!1ses-419!2smx"
+                        width="100%" height="100%" style="border:0;min-height:340px;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" title="Ubicación JACINTA Cocina Casual">
+                    </iframe>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer class="bg-primary text-on-primary border-t border-on-primary/10">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-lg py-xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-start">
+                <div>
+                    <div class="font-headline-md text-headline-md text-on-primary tracking-widest mb-sm">JACINTA</div>
+                    <div class="flex items-center gap-sm mb-md">
+                        <span style="color:#fcd34d;">★★★★★</span>
+                        <span class="font-body-md text-on-primary/70 text-sm">4.5 · 346 reseñas en Google</span>
+                    </div>
+                    <p class="font-body-md text-on-primary/70 text-sm max-w-xs">Desayunos y platillos con sazón regional
+                        en Tehuacán.</p>
+                    <p class="font-body-md text-on-primary/50 text-sm mt-sm">Av. Reforma Sur 911, 75790 Tehuacán, Pue.
+                    </p>
+                    <p class="font-body-md text-on-primary/50 text-sm">Desayunos: 8 AM – 1 PM</p>
+                    <a href="tel:2381280921"
+                        class="inline-flex items-center gap-xs mt-sm text-on-primary/80 hover:text-on-primary transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">call</span>238 128 0921
+                    </a>
+                </div>
+                <div>
+                    <h5 class="font-label-sm text-label-sm text-on-primary/50 mb-md tracking-[.2em] uppercase">
+                        Navegación</h5>
+                    <ul class="space-y-sm">
+                        <li><a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors"
+                                href="#inicio">Inicio</a></li>
+                        <li><a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors"
+                                href="#menu">Menú</a></li>
+                        <li><a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors"
+                                href="#galeria">Galería</a></li>
+                        <li><a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors"
+                                href="#opiniones">Opiniones</a></li>
+                        <li><a class="font-body-md text-on-primary/80 hover:text-on-primary transition-colors"
+                                href="#ubicacion">Ubicación</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-label-sm text-label-sm text-on-primary/50 mb-md tracking-[.2em] uppercase">Servicios
+                    </h5>
+                    <ul class="space-y-sm">
+                        <li class="flex items-center gap-sm font-body-md text-on-primary/80"><span
+                                class="material-symbols-outlined text-[16px] opacity-60">restaurant</span>Consumo en el
+                            lugar</li>
+                        <li class="flex items-center gap-sm font-body-md text-on-primary/80"><span
+                                class="material-symbols-outlined text-[16px] opacity-60">takeout_dining</span>Para
+                            llevar</li>
+                        <li class="flex items-center gap-sm font-body-md text-on-primary/80"><span
+                                class="material-symbols-outlined text-[16px] opacity-60">delivery_dining</span>Entrega a
+                            domicilio</li>
+                        <li class="flex items-center gap-sm font-body-md text-on-primary/80"><span
+                                class="material-symbols-outlined text-[16px] opacity-60">pets</span>Pet Friendly</li>
+                        <li class="flex items-center gap-sm font-body-md text-on-primary/80"><span
+                                class="material-symbols-outlined text-[16px] opacity-60">credit_card</span>Aceptamos
+                            tarjeta</li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="mt-xl pt-lg border-t border-on-primary/10 flex flex-col md:flex-row justify-between items-center gap-md text-on-primary/40 text-sm">
+                <p class="font-body-md">© 2024 JACINTA Cocina Casual · Tehuacán, Pue.</p>
+                <div class="flex gap-md">
+                    <a class="font-label-sm text-label-sm hover:text-on-primary/80 transition-colors uppercase tracking-widest"
+                        href="https://www.instagram.com/jacintacocinacasual/" target="_blank">Instagram</a>
+                    <a class="font-label-sm text-label-sm hover:text-on-primary/80 transition-colors uppercase tracking-widest"
+                        href="https://www.facebook.com/jacintacocinacasual" target="_blank">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ════════════════ SCRIPTS ════════════════ -->
+    <script>
+        /* ── Smooth scroll ── */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        /* ── Scroll Reveal (IntersectionObserver) ── */
+        const revealEls = document.querySelectorAll('.reveal, .stagger, .rating-pop');
+        const revealIO = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (en.isIntersecting) {
+                    en.target.classList.add('visible');
+                    revealIO.unobserve(en.target);
+                }
+            });
+        }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealIO.observe(el));
+
+        /* ── Active nav via IntersectionObserver ── */
+        const navLinks = document.querySelectorAll('.nav-link');
+        function setActive(id) {
+            navLinks.forEach(l => {
+                const active = l.dataset.section === id;
+                l.classList.toggle('is-active', active);
+            });
+        }
+        setActive('inicio');
+        const sectionIO = new IntersectionObserver(entries => {
+            entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+        }, { threshold: 0, rootMargin: '-40% 0px -55% 0px' });
+        ['inicio', 'menu', 'galeria', 'opiniones', 'ubicacion'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) sectionIO.observe(el);
+        });
+
+        /* ── Mobile menu ── */
+        const ham = document.getElementById('hamburger');
+        const drawer = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('menuOverlay');
+        const closeBtn = document.getElementById('closeMenuBtn');
+
+        function openMobileMenu() {
+            drawer.classList.add('is-open');
+            overlay.classList.add('is-open');
+            ham.classList.add('is-open');
+            ham.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            drawer.classList.remove('is-open');
+            overlay.classList.remove('is-open');
+            ham.classList.remove('is-open');
+            ham.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+        ham.addEventListener('click', () => drawer.classList.contains('is-open') ? closeMobileMenu() : openMobileMenu());
+        closeBtn.addEventListener('click', closeMobileMenu);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+    </script>
+</body>
+
+</html>
